@@ -1,54 +1,114 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#20232b">
-<title>BA II Plus · 金融计算器</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 32%,#f6f5f1,#cdcfd0);font:15px Arial,sans-serif;min-height:100svh;display:grid;place-items:center}
-main{width:min(100%,425px,56svh);min-width:min(100%,310px);container-type:inline-size}
-article{margin:2cqw;padding:4cqw 4.6cqw 5cqw;border-radius:8cqw 8cqw 12cqw 12cqw;color:white;background:linear-gradient(100deg,#393d48,#222731 34%,#191d26 86%,#30343e);box-shadow:inset 0 2px 2px #858993,inset 0 -4px 3px #070910,0 3px 0 #11131a,0 5cqw 9cqw -3cqw #1119}
-header,footer,nav{display:flex;align-items:center;justify-content:space-between}
-header{padding:0 1cqw 3cqw;font:bold 4.9cqw Georgia;letter-spacing:-.15cqw}
-header i{color:#e5bf86;font-size:3.8cqw}
-header small{font:bold 2.5cqw Arial;letter-spacing:.32cqw;color:#d0d2d7}
-section{background:linear-gradient(156deg,#aaaeb4,#e7e6e4 46%,#8e9299);padding:3.1cqw;border-radius:3.6cqw;box-shadow:0 1px 2px #fff6,0 -2px 2px black;margin-bottom:2cqw}
-output{display:block;background:linear-gradient(165deg,#a9b49d,#cdd6bb);color:#202b21;border:1cqw solid #11151a;border-radius:1.6cqw;height:23cqw;padding:1.5cqw 2cqw;box-shadow:inset 1px 3px 6px #0006}
-nav{font:bold 3.1cqw monospace;height:4cqw}
-#digits{display:flex;justify-content:end;align-items:center;height:15cqw;font:bold 7cqw monospace}
-svg{width:7.3cqw;height:12cqw;transform:skew(-5deg)}
-#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:.65cqw 2.25cqw}
-button{cursor:pointer;touch-action:manipulation;font:inherit;color:inherit;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent}
-#keys button{height:13.2cqw;user-select:none}
-em{display:block;height:4.6cqw;font:600 2.72cqw/4.6cqw Arial;color:#f0be79;white-space:nowrap}
-b{display:grid;place-items:center;height:8.25cqw;font:bold 3.6cqw Arial;border-radius:1.55cqw;background:linear-gradient(#444a56,#303540);box-shadow:0 0 0 .45cqw #101218,0 .72cqw 0 .28cqw #07090c,inset 0 .32cqw .35cqw #fff4;text-shadow:0 1px 1px #0007}
-.num b{background:linear-gradient(#fdfdfb,#c9cbd0);color:#161b24;text-shadow:none;font-size:5cqw}
-.op b{background:linear-gradient(#657488,#475469);font-size:5cqw}
-.gold b{background:linear-gradient(#eec18a,#c38d50);color:#17191f;text-shadow:none}
-#keys button:active b,.lit b{transform:translateY(.6cqw);box-shadow:0 0 0 .45cqw #090b10,inset 0 2px 4px #0006}
-footer{margin:4cqw 1cqw 0;color:#bfc4cf;font-size:3cqw}
-footer button{padding:1cqw;color:#efc791}
-dialog{border:0;border-radius:15px;width:min(92%,420px);line-height:1.65;color:#202632}
-dialog::backdrop{background:#1119}
-dialog button{background:#303949;color:white;padding:7px 16px;border-radius:6px;float:right}
-h3{margin:5px 0}
-</style>
-<main><article>
-<header><span>BA II <i>PLUS</i></span><small>FINANCIAL CALCULATOR</small></header>
-<section><output aria-live="polite"><nav><span id="status"></span><span id="field"></span></nav><div id="digits"></div></output></section>
-<div id="keys"></div>
-<footer><span>独立网页版</span><button id="help">使用说明　?</button></footer>
-</article></main>
-<dialog><form method="dialog"><button>关闭</button></form>
-<h3>按键指南</h3>
-<p>按 2nd 后选择金色功能。CE/C 清除输入，再按一次清除算式。算术按输入顺序执行。支持键盘数字、运算符、Enter、退格和 Esc。</p>
-<h3>货币时间价值</h3>
-<p>输入数字后按 N、I/Y、PV、PMT 或 FV 存值。按 CPT 再按未知量求解。N 是总期数，I/Y 输入年利率百分数。流出用 +/− 设为负数。P/Y 和 C/Y 默认均为 1，修改 P/Y 会同步 C/Y，可再单独修改。BGN 切换期初付款。</p>
-<p>例　2nd → CLR TVM，10 N，5 I/Y，1000 +/− PV，CPT FV 得 1,628.89。</p>
-<h3>现金流</h3>
-<p>按 CF，输入初始现金流后按 ENTER，按 ↓ 依次填写 C01、F01（重复次数，默认 1）等。按 NPV，输入每期折现率百分数，按 ENTER → ↓ → CPT。按 IRR → CPT 求每期收益率。多次变号时可能有多个解，仅显示找到的一个。</p>
-<p>RCL 后按变量或数字查看存值。STO 后按数字存入记忆。FORMAT 设置小数位数，输入 0 至 9 后按 ENTER。RESET 恢复默认值。刷新页面会清空数据。此版本支持面板列出的功能，与 TI 实机存在差异。</p>
-</dialog>
-<script src="app.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e3e4e2">
+  <meta name="description" content="BA II Plus 标准版在线金融计算器。支持货币时间价值、现金流、摊销、债券、折旧与统计工作表。">
+  <title>BA II Plus · 在线金融计算器</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="finance.js?v=2"></script>
+  <script defer src="calculator.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
+</head>
+<body>
+  <main>
+    <article aria-label="BA II Plus 标准版金融计算器模拟器">
+      <svg aria-hidden="true" class="shell" viewBox="40 59 440 900" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="edge">
+            <stop stop-color="#151516"/><stop offset=".018" stop-color="#676460"/>
+            <stop offset=".052" stop-color="#918d87"/><stop offset=".5" stop-color="#a09d98"/>
+            <stop offset=".95" stop-color="#938f89"/><stop offset="1" stop-color="#464543"/>
+          </linearGradient>
+          <linearGradient id="side">
+            <stop stop-color="#111"/><stop offset=".016" stop-color="#494949"/>
+            <stop offset=".034" stop-color="#212122"/><stop offset=".056" stop-color="#323233"/>
+            <stop offset=".08" stop-color="#232324"/><stop offset=".59" stop-color="#1b1b1c"/>
+            <stop offset=".932" stop-color="#202021"/><stop offset=".956" stop-color="#303032"/>
+            <stop offset=".971" stop-color="#1c1c1d"/><stop offset=".988" stop-color="#363637"/>
+            <stop offset="1" stop-color="#0f0f10"/>
+          </linearGradient>
+          <linearGradient id="metal" x2=".9" y2=".5">
+            <stop stop-color="#979799"/><stop offset=".35" stop-color="#b4b4b6"/>
+            <stop offset=".72" stop-color="#afafb1"/><stop offset="1" stop-color="#a6a6a8"/>
+          </linearGradient>
+          <linearGradient id="rim" x2="0" y2="1">
+            <stop stop-color="#fff"/><stop offset=".54" stop-color="#e8e7e3"/>
+            <stop offset="1" stop-color="#faf8f6"/>
+          </linearGradient>
+          <linearGradient id="crystal" x2="1" y2=".3">
+            <stop stop-color="#8e9b86"/><stop offset=".66" stop-color="#a5b09c"/>
+            <stop offset="1" stop-color="#97a28e"/>
+          </linearGradient>
+          <filter id="noise">
+            <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <path id="outline" d="M45 138 Q45 86 79 81 Q260 55 441 81 Q475 86 475 138
+            Q476 571 462 865 Q460 912 438 919 Q260 972 82 919 Q60 912 58 865 Q44 571 45 138Z"/>
+          <clipPath id="mask"><use href="#outline"/></clipPath>
+        </defs>
+        <use href="#outline" transform="translate(0 10)" fill="#191919" stroke="#080809" stroke-width="3"/>
+        <use href="#outline" fill="url(#edge)" stroke="#1b1a1a" stroke-width="2"/>
+        <path d="M46 125 Q48 89 82 86 Q260 64 438 86 Q472 89 474 125" stroke="#cbc7c1" stroke-width="5" fill="none"/>
+        <path d="M45 141 Q45 95 80 89 Q260 67 440 89 Q475 95 475 141
+          Q476 525 463 842 Q463 879 438 885 Q260 936 82 885 Q57 879 57 842 Q44 525 45 141Z"
+          fill="url(#side)" stroke="#141414" stroke-width="2"/>
+        <path d="M62 157 Q62 136 82 133 Q260 111 438 133 Q458 136 458 157 L458 333
+          Q458 356 438 359 Q260 387 82 359 Q62 356 62 333Z" stroke="#101011" stroke-width="2" fill="url(#metal)"/>
+        <g fill="#101011" font-family="Arial, sans-serif" text-anchor="middle">
+          <text x="203" y="167" font-weight="bold" font-size="41" textLength="56" lengthAdjust="spacingAndGlyphs">BA</text>
+          <text x="248" y="167" font-family="Georgia,serif" font-weight="bold" font-size="42" letter-spacing="-3">II</text>
+          <text x="306" y="167" font-size="41" font-style="italic" textLength="76" lengthAdjust="spacingAndGlyphs">Plus</text>
+          <path d="M161 176h10v4l4 1 6 1-1 7 2 4-6 2-4 4 1 4-5-1-5-9-4 2-6-8h8Z"/>
+          <text x="169" y="194" font-family="Georgia,serif" font-size="18" font-style="italic" font-weight="bold" fill="#b4b4b5">ti</text>
+          <text x="278" y="196" font-size="17" font-weight="bold" textLength="178" lengthAdjust="spacingAndGlyphs"><tspan font-size="21">T</tspan>EXAS <tspan font-size="21">I</tspan>NSTRUMENTS</text>
+          <text x="260" y="349" font-weight="bold" letter-spacing="4" font-size="16" textLength="168" lengthAdjust="spacingAndGlyphs">BUSINESS ANALYST</text>
+        </g>
+        <rect x="75" y="212" width="370" height="109" rx="17" fill="url(#rim)" stroke="#8a8985"/>
+        <rect x="83" y="221" width="354" height="92" rx="10" fill="url(#crystal)" stroke="#62695d" stroke-width="1.3"/>
+        <use href="#outline" filter="url(#noise)" clip-path="url(#mask)" opacity=".058"/>
+      </svg>
+      <output aria-live="polite" aria-atomic="true" id="lcd">
+        <svg viewBox="0 0 354 92" preserveAspectRatio="none" aria-hidden="true" id="screen"></svg>
+      </output>
+      <div id="keys"></div>
+    </article>
+    <footer><span>独立网页版</span><button id="help" aria-haspopup="dialog">按键指南</button></footer>
+  </main>
+  <dialog aria-labelledby="guide-title">
+    <form method="dialog"><button>关闭</button><h2 id="guide-title">按键指南</h2></form>
+    <p>按 <kbd>2ND</kbd> 后再按金色文字下方的键。再次按 <kbd>2ND</kbd> 可取消。长按方向键连续翻页。按 <kbd>2ND</kbd> → <kbd>CPT</kbd> 退出工作表。</p>
+    <details open><summary>按月还款示例</summary>
+      <p>本金 82,000，年利率 7%，分 30 年在每月末还款。先确认屏幕上没有 BGN。</p>
+      <ol>
+        <li>按 <kbd>2ND</kbd> → <kbd>FV</kbd> 清除 TVM。</li>
+        <li>按 <kbd>2ND</kbd> → <kbd>I/Y</kbd>，输入 12，按 ENTER。P/Y 和 C/Y 会一起变成 12。按 2ND → CPT 退出。</li>
+        <li>依次输入 360 N、7 I/Y、82000 PV。</li>
+        <li>按 CPT → PMT，月供显示 −545.55，负号表示现金流出。</li>
+        <li>按 2ND → PV 进入 AMORT，按 ↓ 到 P2，输入 60 ENTER，再按 ↓ 查看余额 77,187.72。</li>
+      </ol>
+    </details>
+    <details><summary>现金流、NPV 和 IRR</summary>
+      <p>按 CF，再按 2ND → CE/C 清表。输入初始现金流，按 +|− 改变符号，按 ENTER 保存。用 ↓ 依次输入每组金额 C 和重复次数 F，默认次数为 1。最多录入 24 组。</p>
+      <p>按 NPV，输入每期折现率百分数，按 ENTER → ↓ → CPT。按 IRR → CPT 求每期收益率。现金流多次变号时可能存在多个根，程序在找到的根中选取最接近零的一个。</p>
+    </details>
+    <details><summary>工作表与设置</summary>
+      <p>用 ↑ ↓ 选择字段。ENTER 保存数值，CPT 求解，2ND → ENTER 切换选项。2ND → PMT 打开 BGN，切换期初和期末付款。</p>
+      <p>按 2ND 后，7 录入数据，8 查看统计量和回归，9 计算债券。4 计算折旧，5 计算增幅和复利，6 分析盈亏平衡。1 计算日期，2 转换利率，3 计算利润率。</p>
+      <p>日期默认按月.日年输入，例如 6.1206 代表 2006 年 6 月 12 日。支持 1980 至 2079 年。切到欧洲日期或千分位格式后，DEPR 会增加 SLF、DBF 两种方法。</p>
+      <p>按 2ND → 小数点打开 FORMAT。输入 0 到 8 指定小数位，9 使用浮点显示。按 ↓ 依次切换到角度、日期、数字分隔符和运算顺序。Chn 依次计算，AOS 遵循代数优先级。</p>
+    </details>
+    <details><summary>记忆、清除和键盘</summary>
+      <p>STO 加数字保存，RCL 加数字读取。STO → + → 1 将当前值加到 M1。2ND → 0 查看十个存储器，2ND → = 取上次答案。</p>
+      <p>→ 删除末位，CE/C 清除输入或错误。2ND → CE/C 清除当前工作表，2ND → +|− → ENTER 恢复出厂设置。工作表和设置保存在当前浏览器。手动关机保留已存数据，闲置五分钟自动关机后可按 ON|OFF 恢复。</p>
+      <p>键盘支持数字、括号、四则运算、^、%、方向键和退格。Enter 在可输入字段保存数值，其他情况下执行等号。Esc 对应 CE/C，Shift 对应 2ND。</p>
+    </details>
+    <details><summary>错误代码</summary>
+      <p>1 溢出或除零，2 参数无效，3 运算或括号层数超限，4 数值越界，5 无解，6 日期无效，7 迭代未收敛，8 手动取消计算。按 CE/C 清除提示。</p>
+    </details>
+    <p class="note">本工具由独立开发者制作，与 Texas Instruments 无隶属关系。界面参照 BA II Plus 标准版。数值迭代、舍入和随机序列可能与实机有差异。</p>
+  </dialog>
+</body>
 </html>
